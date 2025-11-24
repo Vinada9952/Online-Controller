@@ -37,8 +37,8 @@ uint16_t yawPrecision = 150;
 #define star 0x16
 #define hashtag 0xD
 
-#define WIFI_SSID "WIFI SSID HERE"
-#define WIFI_PASS "WIFI PWD HERE"
+#define WIFI_SSID "wifi ssid here"
+#define WIFI_PASS "wifi password here"
 #define URL "http://192.168.0.110:9952/getcommand"
 
 
@@ -222,6 +222,11 @@ void loop() {
     StaticJsonDocument<1024> resp;
     DeserializationError err = deserializeJson(resp, payload);
     if (!err) {
+      if (resp.containsKey("speed")) {
+        yawPrecision = map( resp["speed"], 0, 100, 0, 500 );
+        Serial.print( "speed : " );
+        Serial.println( map( resp["speed"], 0, 100, 0, 500 ) );
+      }
       if (resp.containsKey("command")) {
         executeAction(resp["command"]);
       }
